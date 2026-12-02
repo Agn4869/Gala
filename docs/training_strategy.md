@@ -4,7 +4,7 @@
 
 The main route follows HoloBoxing's learned Planner + spherical motion latent + frozen Motion Decoder + frozen HoloMotion V2 controller. The hand-written five-point gait remains a diagnostic baseline, not the main motion generator. Preserve the upstream repositories.
 
-For the first task (walk to a known table pose), learn a motion prior from standing, walking, turning and stopping references. Initialize the task Planner using supervised demonstrations with causal measured states and task goals. Establish PPO + AMP as the reference baseline before changing the optimizer; the target research variant is SuperMimic-style model-based policy optimization + AMP, not a claim of an existing drop-in integration.
+For the first task (walk to a known table pose, stand and reach with the right wrist), learn a motion prior from standing, walking, turning, stopping, reaching and transition references. Initialize the task Planner using supervised demonstrations with causal measured states and task goals. PPO + AMP is the main v0.1 training route. The following SuperMimic-style model-based optimization + AMP proposal is optional research after v0.1, not a deployment prerequisite or existing drop-in integration.
 
 ## Reuse map
 
@@ -34,4 +34,4 @@ Suggested objective: maximize discounted task reward + weighted AMP reward - saf
 6. Train SuperMimic-style + AMP Planner and compare against PPO + AMP and task-only ablation.
 7. Only after validated simulation, consider separate hardware deployment safety work.
 
-Status: design only; neither learned prior nor Planner, PPO/AMP integration, or world model is implemented or tested for Gala yet.
+Status: Gala contains an initial prior/SL/PPO+AMP pipeline and simulation interface (see deployment.md); no real GPU/physics validation or trained policy is available yet. The world-model variant remains design only.
