@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Gala local model weights and simulation outputs
+*.onnx
+*.pt
+*.pth
+*.ckpt
+runs/
+outputs/
