@@ -1,0 +1,25 @@
+{
+  "scene_xml": "/absolute/path/to/single_g1_table.xml",
+  "robot_fk_xml": "/absolute/path/to/g1_robot.xml",
+  "lower_config": "/absolute/path/to/lower/config.yaml",
+  "lower_onnx": "/absolute/path/to/lower/exported/model_10500.onnx",
+  "device": "cuda:0",
+  "cache_directory": "runs/lower_cache",
+  "joint_names": [],
+  "actuator_names": [],
+  "effort_limits_nm": [],
+  "table_geom_names": [],
+  "goal_xy_yaw": [
+    1,
+    0,
+    0
+  ],
+  "right_wrist_goal_world": [
+    1.35,
+    -0.2,
+    0.95
+  ],
+  "ground_z": 0,
+  "max_steps": 750,
+  "min_pelvis_height": 0.45
+}
