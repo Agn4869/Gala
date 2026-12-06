@@ -70,6 +70,7 @@ def prepare(up, target, robot, schema_path, walk, taichi):
         copy(up/path,target/"vendor"/path)
     for f in ("replay.py","setup.cmd","run.cmd","README.md"):
         copy(ROOT/"experiments/v2_replay"/f,target/f)
+    copy(ROOT / "gala/simulation/v2_runtime.py",target/"v2_runtime.py")
     xml = robot/"g1_29dof.xml"
     copy(xml,target/"robot"/xml.name)
     for elem in ET.parse(xml).findall(".//asset/mesh"):

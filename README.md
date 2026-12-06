@@ -4,6 +4,12 @@
 
 A HoloMotion-based framework for humanoid whole-body motion control and dexterous manipulation.
 
+## 下达第一个任务
+
+G1 已能从静止接收“前进指定距离”的指令，在 MuJoCo 仿真中自行生成五点参考并在终点附近停稳。主分支包括运动编码器、解码器和任务 Planner 的训练入口，以及接入相同 V2 底层的 mjlab 后端。原生 MuJoCo 已完成 CPU 实测，mjlab 的 GPU 数值与性能待服务器验证。[服务器准备、训练与任务命令](docs/forward_task.md)
+
+原 Phyzoic 原生后端、Joint Attention 跟踪器和 A–D 训练实验位于 [phyzoic 分支](https://github.com/Agn4869/Gala/tree/phyzoic/training/g1_tracker)。
+
 ## 项目目标
 
 以 Unitree G1 为首个实验平台，沿用 HoloBoxing 分层学习架构，自研轻量运动先验与任务 Planner，复用冻结的 HoloMotion V2 全身控制器，逐步实现自主移动、全身协调与灵巧手操作。
