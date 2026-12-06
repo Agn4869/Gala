@@ -1,5 +1,7 @@
 # Gala v0.1: training and deployment gates
 
+For the single-G1 frozen V2 replay, see the [MuJoCo playback guide](../experiments/v2_replay/README.md). The [planner training notes](v2_planner_training.md) describe published weights, VR references and a goal-conditioned walking experiment.
+
 Gala follows HoloBoxing's learned upper architecture. Use the pinned HoloBoxing code and matching lower assets; keep upstream repositories independent. Python 3.11, uv, and the upstream CUDA requirements are needed on the RTX 4090 server. Install Gala and make the pinned HoloMotion repository importable in the same training environment. Follow [upstream training setup](https://github.com/HorizonRobotics/HoloMotion/blob/ecbbf2d3cc1ceac9776416778658489907a73565/holoboxing/README.zh-CN.md). No new hardware driver is included.
 
 ## 1. Assets and data
