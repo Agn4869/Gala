@@ -1,0 +1,274 @@
+{
+  "format": "G1 36-column CSV; metres, XYZW, 29 joint radians; 30 Hz",
+  "scope": "Four separate motion-tracking clips; no flip, opponent or continuous transitions.",
+  "sources": [
+    {
+      "file": "fight1_subject2.csv",
+      "url": "https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/resolve/ce1572906efe6157840e8474d5a0d7aa87481e74/g1/fight1_subject2.csv",
+      "sha256": "c9ae5b9d90258061dfc79f617eaded73f2dde581fe37ac2d8e6b229c1a4a0ecb",
+      "bytes": 2524033
+    },
+    {
+      "file": "fightAndSports1_subject1.csv",
+      "url": "https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/resolve/ce1572906efe6157840e8474d5a0d7aa87481e74/g1/fightAndSports1_subject1.csv",
+      "sha256": "076c2614df1a155e52c2b14074da8aa3b209176d930d2e3ffd059a9e9847fdc2",
+      "bytes": 2521797
+    },
+    {
+      "file": "1307.npz",
+      "url": "https://raw.githubusercontent.com/NPCLEI/KungFuAthleteBot/3048c9f82448dc565597715ba919ed614b7f46fb/unitree_rl_mjlab/src/assets/motions/g1/1307.npz",
+      "sha256": "7cb76a029adeb745e6de8f151e67091b2634413e655524695e69e9881e2d9ce4",
+      "bytes": 28302850
+    },
+    {
+      "file": "source_g1.xml",
+      "url": "https://raw.githubusercontent.com/NPCLEI/KungFuAthleteBot/3048c9f82448dc565597715ba919ed614b7f46fb/unitree_rl_mjlab/src/assets/robots/unitree_g1/xmls/g1.xml",
+      "sha256": "56539bc76eadb05dd439c47de94df52130ea8fa243d08bdddd9cbc32dd4c78a0",
+      "bytes": 21462
+    }
+  ],
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "clips": [
+    {
+      "name": "boxing_combo",
+      "label": "组合拳",
+      "source": "fightAndSports1_subject1.csv",
+      "source_fps": 30.0,
+      "source_interval_seconds": [
+        132.0,
+        140.0
+      ],
+      "sha256": "c51dc96624a761d7b04a7934a24c2d6ace93b866cff5074b07117976551ec69c",
+      "transformations": [
+        "crop",
+        "resample to 30 Hz using quaternion SLERP",
+        "translate initial XY to origin",
+        "rotate initial yaw to zero"
+      ],
+      "audit": {
+        "frames": 241,
+        "fps": 30,
+        "duration_seconds": 8.0,
+        "root_height_range_m": [
+          0.586805,
+          0.831471
+        ],
+        "max_joint_limit_excess_rad": 0.0,
+        "ankle_origin_height_range_m": [
+          0.03765118603201382,
+          0.17368541413079056
+        ],
+        "max_lower_ankle_height_m": 0.1457958580999359,
+        "max_quaternion_norm_error": 2.220446049250313e-16,
+        "max_joint_speed_rad_s": 7.49328
+      },
+      "source_layout": null
+    },
+    {
+      "name": "guard_turn",
+      "label": "格挡与转体",
+      "source": "fight1_subject2.csv",
+      "source_fps": 30.0,
+      "source_interval_seconds": [
+        4.0,
+        12.0
+      ],
+      "sha256": "0b82a1fbadcd01d3d7c3a694fc359741aa2f734c7eb46d5dac3b263acb0d1b0c",
+      "transformations": [
+        "crop",
+        "resample to 30 Hz using quaternion SLERP",
+        "translate initial XY to origin",
+        "rotate initial yaw to zero"
+      ],
+      "audit": {
+        "frames": 241,
+        "fps": 30,
+        "duration_seconds": 8.0,
+        "root_height_range_m": [
+          0.609162,
+          0.805843
+        ],
+        "max_joint_limit_excess_rad": 0.0,
+        "ankle_origin_height_range_m": [
+          0.03587161965553205,
+          0.21828331345221808
+        ],
+        "max_lower_ankle_height_m": 0.1386589886702442,
+        "max_quaternion_norm_error": 2.220446049250313e-16,
+        "max_joint_speed_rad_s": 9.989894999999999
+      },
+      "source_layout": null
+    },
+    {
+      "name": "dodge_steps",
+      "label": "侧移后撤步法",
+      "source": "fightAndSports1_subject1.csv",
+      "source_fps": 30.0,
+      "source_interval_seconds": [
+        140.0,
+        148.0
+      ],
+      "sha256": "0f8f2987cd399eb9c937e7d17c800484f29f1df31ed1e8eb1e5d67063b9410f4",
+      "transformations": [
+        "crop",
+        "resample to 30 Hz using quaternion SLERP",
+        "translate initial XY to origin",
+        "rotate initial yaw to zero"
+      ],
+      "audit": {
+        "frames": 241,
+        "fps": 30,
+        "duration_seconds": 8.0,
+        "root_height_range_m": [
+          0.523842,
+          0.755129
+        ],
+        "max_joint_limit_excess_rad": 0.0,
+        "ankle_origin_height_range_m": [
+          0.03203302766433692,
+          0.20176031866815033
+        ],
+        "max_lower_ankle_height_m": 0.13907498816805547,
+        "max_quaternion_norm_error": 2.220446049250313e-16,
+        "max_joint_speed_rad_s": 9.86874
+      },
+      "source_layout": null
+    },
+    {
+      "name": "taichi_flow",
+      "label": "太极推掌与移重心",
+      "source": "1307.npz",
+      "source_fps": 50.0,
+      "source_interval_seconds": [
+        0.0,
+        8.0
+      ],
+      "sha256": "44338c639f95e57dc9465c21fa97dfc53be9077c918fe012e556e106e7711ef6",
+      "transformations": [
+        "crop",
+        "resample to 30 Hz using quaternion SLERP",
+        "translate initial XY to origin",
+        "rotate initial yaw to zero"
+      ],
+      "audit": {
+        "frames": 241,
+        "fps": 30,
+        "duration_seconds": 8.0,
+        "root_height_range_m": [
+          0.5316064755121866,
+          0.7227829694747925
+        ],
+        "max_joint_limit_excess_rad": 0.008489907852808676,
+        "ankle_origin_height_range_m": [
+          -0.00202150802393921,
+          0.18823743079808125
+        ],
+        "max_lower_ankle_height_m": 0.03899095952568439,
+        "max_quaternion_norm_error": 2.220446049250313e-16,
+        "max_joint_speed_rad_s": 3.4861352387815563
+      },
+      "source_layout": {
+        "source_joint_names": [
+          "left_hip_pitch_joint",
+          "left_hip_roll_joint",
+          "left_hip_yaw_joint",
+          "left_knee_joint",
+          "left_ankle_pitch_joint",
+          "left_ankle_roll_joint",
+          "right_hip_pitch_joint",
+          "right_hip_roll_joint",
+          "right_hip_yaw_joint",
+          "right_knee_joint",
+          "right_ankle_pitch_joint",
+          "right_ankle_roll_joint",
+          "waist_yaw_joint",
+          "waist_roll_joint",
+          "waist_pitch_joint",
+          "left_shoulder_pitch_joint",
+          "left_shoulder_roll_joint",
+          "left_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "left_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_shoulder_pitch_joint",
+          "right_shoulder_roll_joint",
+          "right_shoulder_yaw_joint",
+          "right_elbow_joint",
+          "right_wrist_roll_joint",
+          "right_wrist_pitch_joint",
+          "right_wrist_yaw_joint"
+        ],
+        "target_joint_names": [
+          "left_hip_pitch_joint",
+          "left_hip_roll_joint",
+          "left_hip_yaw_joint",
+          "left_knee_joint",
+          "left_ankle_pitch_joint",
+          "left_ankle_roll_joint",
+          "right_hip_pitch_joint",
+          "right_hip_roll_joint",
+          "right_hip_yaw_joint",
+          "right_knee_joint",
+          "right_ankle_pitch_joint",
+          "right_ankle_roll_joint",
+          "waist_yaw_joint",
+          "waist_roll_joint",
+          "waist_pitch_joint",
+          "left_shoulder_pitch_joint",
+          "left_shoulder_roll_joint",
+          "left_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "left_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_shoulder_pitch_joint",
+          "right_shoulder_roll_joint",
+          "right_shoulder_yaw_joint",
+          "right_elbow_joint",
+          "right_wrist_roll_joint",
+          "right_wrist_pitch_joint",
+          "right_wrist_yaw_joint"
+        ],
+        "root_body": "pelvis",
+        "root_body_index": 0,
+        "source_quaternion": "wxyz"
+      }
+    }
+  ],
+  "licenses": {
+    "lafan1": "CC-BY-NC-ND-4.0; private local experiment; source terms apply",
+    "kungfu": "See KungFuAthleteBot and its underlying data terms"
+  },
+  "robot_urdf_sha256": "ee86eb69af7a2b29a1e1a96a0c406ab04f43c0e393dc77d9416f33db5caff9d3"
+}

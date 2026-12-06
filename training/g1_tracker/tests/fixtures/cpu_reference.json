@@ -1,0 +1,222 @@
+{
+  "temporal-2": {
+    "state": {
+      "wm": "1af14c269422e518e3cf4674071a00764f7cb00f9e742d791960d4cb5efd5ced",
+      "pi": "3b0b149823581f28ea08bb72bb7030b1c135019b2b9c0cacd272ec01d4383ce2",
+      "pi_live": "57def0f59f67fa205c2135e004ffe0247c51f8a51eac92ce8d510bb04f790dfc",
+      "critic": "39874f5a4eedd46abf724d2a0ade8ccf76d0a7062b6816c127c125c21a3f64d5",
+      "opt_pi": "cf89263c2e2e43a101f805dc5b742073df2609637ba7597c0df7cb8eb30d6e2a",
+      "opt_wm": "009c9a30ac04c6bcc73d51c2fb4423bd448b98f703a4c28ce70f5505b085fe17",
+      "opt_v": "bd7fb37d3e9bbe4fb756fb8d21d5206af878d46606286501596abba6c32ad7ac"
+    },
+    "gradients_before_clip": [
+      "b544cb25aaea6af8049097c0be67d0b85627481c8bf69bf0427502090f58c573",
+      "0013c1f4e9763c241677fda467deaefe14d2052dc807e955ee11cde4155646ec",
+      "558181df72332972b4ea1d9e761f97de4154cb44231074e6132ce924163f9bfc",
+      "c6d8e069df390e8ca4631ca5c6658530d7d5b56808ba9028133bd11a258f5e66",
+      "82105534bffe9fbe1e373da69b7f5ed2d264561ba3c935f12dda8398db6edfe9",
+      "07dd164608927b3ce5fa89befa7fbd113ed0b49b184e74bab4b9d99a631d99f5",
+      "7ff72c5fdb413fe7c5a110e1ef4cc61914c378a36bafd3c92bfe5de6916b390e",
+      "af5224f9ee2564dc0ed8dc1992e3248e127a333c55d3627858cae013ed1ec6b5"
+    ],
+    "scalars": [
+      {
+        "iteration": "1",
+        "sim_steps": "126",
+        "wm_loss": "7.47899",
+        "wm_err8": "28.607",
+        "pi_loss": "-2.43766",
+        "v_loss": "0.527636",
+        "imag_rew": "0.891977",
+        "pi_gradnorm": "0.0143905",
+        "imag_survival": "0.999839",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      },
+      {
+        "iteration": "2",
+        "sim_steps": "135",
+        "wm_loss": "6.27198",
+        "wm_err8": "30.5273",
+        "pi_loss": "-1.74556",
+        "v_loss": "0.114558",
+        "imag_rew": "0.841817",
+        "pi_gradnorm": "0.0187684",
+        "imag_survival": "0.999836",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      }
+    ]
+  },
+  "joint-2": {
+    "state": {
+      "wm": "56c69ed9e5dc2e4e788f020a25ee43bd6f97d4539c636f431801958e000e87a9",
+      "pi": "4e4aae075583e5cd712f280824a034639855a43d1d03be2fdf160251d15f2533",
+      "pi_live": "02afbcdbce8d27dfa3549b2383708422235c2da40490f06d746f785295d4cd1b",
+      "critic": "d42b7b765c741e6a3e5a37e9a6adf68a8a588621a4e23585ffb5b3aae63e939b",
+      "opt_pi": "0b5f730ce643c72c051ea9f549ebb193eec591fcc7766b56856a4a3384e84c96",
+      "opt_wm": "9d90de8e4394fcca90de7f00994cd2e36cf147494704ee042a54a36c0ce22a94",
+      "opt_v": "45085bebf94a40f63c2dbda33c59dd07bcfc3ac8ce902b5f970f1772b9b5d740"
+    },
+    "gradients_before_clip": [
+      "52b32e7087fe2bf001d779ffd1a74ed1926414d8bc0566ee3212bee006ddda0a",
+      "244695881e1bebce91881667312f4378bf1ef17d1ed7e143aeff1c9726a75ba2",
+      "14a3ef2658c5949df81ee8b968b4544d377623e9e812c24c34ea1b7d3f655060",
+      "090f288f9913c0d8c050775b770c13e4f34e77cb6e883d9152e950c71a4e38fd",
+      "227502c5c5e5c715474a9a87d2e6639bc7076313143992c665a0b6f849a6d643",
+      "a34d5b6dd02f8cf5a319bbbd84b02b911262ecfa9a4ba621cbb2c84411680c82",
+      "48add486cb33b254f9d343ccd9609a0f7dcff35d67b73bddae13da502bef02d4",
+      "ea7836cb80f289f325f68dc3f7ceea62570174ce69860ea2a732f7d017c9fb69"
+    ],
+    "scalars": [
+      {
+        "iteration": "1",
+        "sim_steps": "126",
+        "wm_loss": "7.10514",
+        "wm_err8": "34.1642",
+        "pi_loss": "-2.40635",
+        "v_loss": "0.53451",
+        "imag_rew": "0.817435",
+        "pi_gradnorm": "0.0237696",
+        "imag_survival": "0.999857",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      },
+      {
+        "iteration": "2",
+        "sim_steps": "135",
+        "wm_loss": "10.3114",
+        "wm_err8": "29.8084",
+        "pi_loss": "-2.57159",
+        "v_loss": "0.387009",
+        "imag_rew": "0.910348",
+        "pi_gradnorm": "0.00635859",
+        "imag_survival": "0.999853",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      }
+    ]
+  },
+  "joint-5": {
+    "state": {
+      "wm": "5cdca4974f86e0667f5de8e43b02feae8eadea517cec5de81f0e2107ffdb8dbf",
+      "pi": "446ff6f11b34c86d399588c8063cc94c9acdfa11102d9b05adf7e5a815e9c4ba",
+      "pi_live": "ef5e7be22fd868b33a8e3a1ed56557150d3d11486349be06b5de0c43660f386b",
+      "critic": "b981f008148e33269454b77c9b4e7f74c88e6bd2cab35e31c6eb5e9049f6b273",
+      "opt_pi": "a83ccc3ddb8cd16b849fe390886c00e6c1b3f7db863afd25073633ef3a500fa5",
+      "opt_wm": "0de848d06144b7bc88098b9aa3c2bdf08f0d46bf0a11ebe6cc963c9a89547846",
+      "opt_v": "902699ebb2d98a1cf70e10ce12384d9c9ae78487996bac484c8c3711af8be005"
+    },
+    "gradients_before_clip": [
+      "52b32e7087fe2bf001d779ffd1a74ed1926414d8bc0566ee3212bee006ddda0a",
+      "800cc87b93b8b55cf6c66fee3d23df1a84588ca4a14887c395bc40ec35a9c365",
+      "b94cb4ce7f1c6e1bc458377ed61e4b2aeb8930e91cd3e41e46ca9e6db5a2a41c",
+      "476cad94802411ae3aafe22ac30994654e0a383f64074aa9025e47f97782fb98",
+      "c8378c1a2a2b6279a7caf4640ea5713ab68581de45e16755bc11cebaa92c57e2",
+      "37b302f468c73078882de9a261f65fa0be22c297b012d91bdb6a16aaacc55477",
+      "e4a2828ae0e1f96fd5f4f4d4ae7965b97939e0d9f687ccf4d6523efd0f2ab73e",
+      "769b42458af5ee95d60e093e1d24cd82ffe40ee7726a550b04e9d7816b4e6827"
+    ],
+    "scalars": [
+      {
+        "iteration": "1",
+        "sim_steps": "126",
+        "wm_loss": "7.10514",
+        "wm_err8": "34.1642",
+        "pi_loss": "-2.40635",
+        "v_loss": "0.53451",
+        "imag_rew": "0.817435",
+        "pi_gradnorm": "0.0237696",
+        "imag_survival": "0.999857",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      },
+      {
+        "iteration": "2",
+        "sim_steps": "135",
+        "wm_loss": "10.3114",
+        "wm_err8": "29.8084",
+        "pi_loss": "-2.57159",
+        "v_loss": "0.387009",
+        "imag_rew": "0.910348",
+        "pi_gradnorm": "0.00635859",
+        "imag_survival": "0.999853",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      }
+    ]
+  },
+  "mlp-5": {
+    "state": {
+      "wm": "15ed870c78c3e8ab7c5d88b49eb896c7adac0651cbcd4f84fe33894b9f30f883",
+      "pi": "7856530ee4233c561ba5be6040a9c23ca60f4bf49ef33a14343b5834e8b1ccb8",
+      "pi_live": "d2267b303f59be3cb70a69c873173c9740f67207202b1fc393b53206ced05890",
+      "critic": "bb47f13ab1da4974e14a9df3023978cc4e1e386b6dd647e4619607a19be55e56",
+      "opt_pi": "996086e84658c3d9e2d99063f2352e9409753d1b35a52377c58f2b79d9ed047d",
+      "opt_wm": "83a7bbaece4b442734611018c5cd97cedaa70ab702a27d2b60bc92939fc20a7a",
+      "opt_v": "e35c77d51daf565162532b8bcbdf3de4079660e1a5faab5a02104a279ed6f6d1"
+    },
+    "gradients_before_clip": [
+      "fcf94c26ddbc722fb9726243b1c49becda45ae5f998758f016ad3936267bcde1",
+      "4b61b76fae7ec5dd6643bec09a648f237f22f4564909dad4a0a03d1e6201e205",
+      "46a4cdf1775bddc08577f7d5ef5ef956418d074fdda1a423dc4997be53fee46b",
+      "805c337a2204ca455189abfbc0fb7627037925ac603f1e182aa8d825a563bb00",
+      "59f5f9ba50d6f6cfdf09d357c07634e5c5f5ebdacbce226660340b52ca368bf7",
+      "65a259b2a835bc5606b28988815adb7d45e64e36e7a7e50c01c915e81c5c4169",
+      "a0233c65b9f1e34e47b64043b4810ea8e4fb934f6fb8a96bd91aa736df61e8d9",
+      "fd46811c52f468aad2eefea003b9acddb1a3d5a2b1fd47ecc5485ff2726036de"
+    ],
+    "scalars": [
+      {
+        "iteration": "1",
+        "sim_steps": "126",
+        "wm_loss": "7.19013",
+        "wm_err8": "26.1093",
+        "pi_loss": "-2.29839",
+        "v_loss": "0.62187",
+        "imag_rew": "0.852748",
+        "pi_gradnorm": "0.00322773",
+        "imag_survival": "0.999821",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      },
+      {
+        "iteration": "2",
+        "sim_steps": "135",
+        "wm_loss": "6.89936",
+        "wm_err8": "24.8692",
+        "pi_loss": "-1.81239",
+        "v_loss": "0.267582",
+        "imag_rew": "0.794995",
+        "pi_gradnorm": "0.0163085",
+        "imag_survival": "0.999858",
+        "sim_rew": "0",
+        "ep_len": "0",
+        "ep_ret_norm": "0",
+        "term_frac": "0",
+        "lr": "0.0002"
+      }
+    ]
+  }
+}

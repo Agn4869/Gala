@@ -229,3 +229,19 @@ __marimo__/
 *.ckpt
 runs/
 outputs/
+
+# Local research material; review redistribution and host-specific evidence separately.
+/archive/*/*
+!/archive/holomotion_orin/image/
+/archive/holomotion_orin/image/*
+!/archive/holomotion_orin/image/SHA256SUMS
+/motion_data/media/
+/motion_data/checkpoints/
+/motion_data/downloads/
+/motion_data/upstream/
+/motion_data/diagrams/
+/training/g1_tracker/data/motions_multiaction/*.csv
+/training/g1_tracker/evaluation/**/*.csv
+/training/g1_tracker/evaluation/*.npz
+/training/g1_tracker/data/g1_description/
+/vendor/

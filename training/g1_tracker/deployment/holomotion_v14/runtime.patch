@@ -1,0 +1,52 @@
+--- a/deployment/unitree_g1_ros2_29dof/src/humanoid_policy/policy_node_29dof.py
++++ b/deployment/unitree_g1_ros2_29dof/src/humanoid_policy/policy_node_29dof.py
+@@ -579,6 +579,7 @@
+ 
+         self.velocity_policy_session = bundle.velocity_session
+         self.motion_policy_session = bundle.motion_session
++        self.runtime.configure_motion_history(self.motion_policy_session)
+         self.velocity_onnx_path = bundle.velocity_onnx_path
+         self.motion_onnx_path = bundle.motion_onnx_path
+         self.velocity_input_name = bundle.velocity_input_name
+--- a/deployment/unitree_g1_ros2_29dof/src/humanoid_policy/policy_runtime.py
++++ b/deployment/unitree_g1_ros2_29dof/src/humanoid_policy/policy_runtime.py
+@@ -93,6 +93,11 @@
+         self._motion_input_feed: dict[str, np.ndarray] | None = None
+         self._motion_output_names: list[str] | None = None
+         self._motion_step_idx_array: np.ndarray | None = None
++        self.motion_history = None
++
++    def configure_motion_history(self, session) -> None:
++        from humanoid_policy.fixed_history import FixedHistory
++        self.motion_history = FixedHistory.from_session(session)
+ 
+     def resize_actions(self, num_actions: int) -> None:
+         self.state.resize_actions(int(num_actions))
+@@ -106,6 +111,8 @@
+         elif robot_state == "ZERO_TORQUE":
+             self.state.robot_state_ready = False
+         elif robot_state == "EMERGENCY_STOP":
++            if self.motion_history is not None:
++                self.motion_history.reset()
+             was_enabled = self.state.policy_enabled
+             self.state.robot_state_ready = False
+             self.state.policy_enabled = False
+@@ -245,6 +252,8 @@
+         return True
+ 
+     def reset_counters(self) -> None:
++        if self.motion_history is not None:
++            self.motion_history.reset()
+         self.state.motion_frame_idx = 0
+         self.state.motion_step_idx = 0
+         if self.port.use_kv_cache and self.port.motion_kv_cache is not None:
+@@ -529,6 +538,9 @@
+                 self._velocity_input_feed,
+             )
+ 
++        if self.motion_history is not None:
++            policy_obs = self.motion_history.append(policy_obs)
++
+         if self.port.use_kv_cache:
+             if self.port.motion_kv_cache is None:
+                 shape = [
