@@ -16,7 +16,7 @@
 | MuJoCo Menagerie / G1 with hands | `526cc497b73413ecd990200b926be9357c6e6b26` | 外置的 G1 机器人和手部网格，遵循其 `unitree_g1/LICENSE` |
 | HoloBrain-0.5 Continuous Hub | `f83cdf6395fe6b98fa21c00807fedfc001fb00ed` | 仅下载配置元数据，未下载权重 |
 | HoloMotion models Hub | `90ac7beed2977b37ad1068b2bb7174da89bbff58` | 1.5 manifest/SHA256SUMS 和 ONNX 探针 |
-| LoFT Hub | `02e16fc13f1dc3f731020c34ee6e9073c6699480` | 仅核对公开模型大小，未下载权重 |
+| LoFT Hub | `02e16fc13f1dc3f731020c34ee6e9073c6699480` | 外置 checkpoint，完成三帧 CPU 推理 |
 
 自生成 `assets/fetch_coke/fridge.xml`：柜体高 1.4 m、宽 0.65 m、深约 0.62 m；门为被动竖直 hinge，范围 0–100°，门板质量 6.86 kg，碰撞把手中心约高 0.93 m；可乐为 0.36 kg、半径 0.033 m、高 0.122 m 的 freejoint 刚体，货架上表面约 0.872 m。场景代码从外置 Menagerie G1 MJCF 读取网格，以内存 XML 组合，Gala 仓库未复制第三方资产。门无执行器，可乐无焊接约束。
 
@@ -61,7 +61,7 @@ $v15 = '..\Gala-upstreams\models\HoloMotion-1.5\HoloMotion_motion_tracking_model
 .venv-v15\Scripts\python.exe -m experiments.v15_onnx_probe --model "$v15\policy.onnx" --manifest "$v15\manifest.json" --output runs\v15-onnx-probe\report.json
 ```
 
-`runs/v15-onnx-probe/report.json` 实测：ONNX Runtime 1.31.1 CPU provider；输入 `proprio(1,65)`、`reference(1,177)`、`previous_action(1,29)`、`memory(1,2,1,8,4,64)`、`step(1)`；输出 `actions(1,29)`、`present_memory(1,2,1,8,4,64)`、`observation(1,383)`，全为有限值。模型载入 2.23 s，单次全零输入运行 0.003 s（一次测量，非吞吐基准），首五个 action 值 `[-0.2686, 0.3600, 0.3213, -0.5956, -0.5946]`。全零输入没有物理或策略意义，不是 G1 参考跟踪或开门成功。
+`runs/v15-onnx-probe/report.json` 实测：ONNX Runtime 1.31.1 CPU provider；输入 `proprio(1,65)`、`reference(1,177)`、`previous_action(1,29)`、`memory(1,2,1,8,4,64)`、`step(1)`；输出 `actions(1,29)`、`present_memory(1,2,1,8,4,64)`、`observation(1,383)`，全为有限值。最近一次模型载入 2.20 s，单次全零输入运行 0.006 s（非吞吐基准），首五个 action 值 `[-0.2686, 0.3600, 0.3213, -0.5956, -0.5946]`。全零输入没有物理或策略意义，不是 G1 参考跟踪或开门成功。
 
 ### LoFT 真实权重，三帧离线几何
 
