@@ -1,7 +1,7 @@
-"""Conservative qpos gate before handing a trajectory to official HoloDeploy.
+"""Validated G1 qpos and HoloDeploy 1.5 reference packet layout.
 
-This is not HoloDeploy's 177-D reference packet or a HoloBrain decoder.
-It accepts only explicit, world-frame G1 floating-base qpos and 29 named joints.
+The packet follows upstream hd-core/heft_reference.rs at a fixed revision.
+This module is not the complete HoloDeploy controller/runtime.
 """
 
 from dataclasses import dataclass
@@ -61,3 +61,30 @@ def future_qpos(traj: QposTrajectory, frame: int, manifest_path: Path) -> np.nda
     if frame < 0 or frame + max(OFFSETS) >= len(traj.qpos):
         raise IndexError("incomplete 320 ms lookahead")
     return np.asarray(traj.qpos)[[frame + offset for offset in OFFSETS]].copy()
+
+
+def _quat_matrix(quat: np.ndarray) -> np.ndarray:
+    w, x, y, z = quat
+    return np.array([
+        [1 - 2 * (y*y + z*z), 2 * (x*y - z*w), 2 * (x*z + y*w)],
+        [2 * (x*y + z*w), 1 - 2 * (x*x + z*z), 2 * (y*z - x*w)],
+        [2 * (x*z - y*w), 2 * (y*z + x*w), 1 - 2 * (x*x + y*y)],
+    ])
+
+
+def pack_reference(traj: QposTrajectory, frame: int, manifest_path: Path) -> np.ndarray:
+    """Pack current root rotation and four 42-D lookahead records."""
+    future = future_qpos(traj, frame, manifest_path)
+    current = np.asarray(traj.qpos)[frame]
+    rotation = _quat_matrix(current[3:7])
+    packet = list(rotation.ravel())
+    for target in future:
+        delta = rotation.T @ (target[:3] - current[:3])
+        packet.extend(delta)
+        packet.extend(_quat_matrix(target[3:7]).ravel())
+        packet.extend(target[7:36])
+        packet.append(target[2])
+    result = np.asarray(packet, dtype=np.float32)
+    if result.shape != (177,) or not np.isfinite(result).all():
+        raise ValueError("invalid HoloMotion-1.5 reference packet")
+    return result

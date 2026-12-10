@@ -1,6 +1,6 @@
 # Fetch a Coke：本机工程与实测记录
 
-日期：2026-12-10。分支 `feature/fetch-coke-sim`，从 `main` 的 `2e00ca61d39f6201d2beade03c88beb3e9fbdb72` 建立。旧的 `main`、`phyzoic`、`feature/v2-five-point-replay` 和 `docs/holo-integration-roadmap` 保持原状；后三份路线文档已复制到本分支。下述结果是本机实测，不代表完整 Fetch a Coke 成功。
+日期：2026-12-10。分支 `feature/fetch-coke-sim`，从 `main` 的 `2e00ca61d39f6201d2beade03c88beb3e9fbdb72` 建立。旧的 `main`、`phyzoic`、`feature/v2-five-point-replay` 和 `docs/holo-integration-roadmap` 保持原状；后三份路线文档已复制到本分支。下述为最初 Unitree 三指手与 V2 路线的历史基线；当前 BrainCo Revo2 + HoloMotion-1.5 主线的实测见 `fetch_coke_v15_revo2_2026-12-10.md`。本记录不代表完整 Fetch a Coke 成功。
 
 ## 路径与依赖
 
@@ -90,7 +90,7 @@ $env:OMP_NUM_THREADS = '4'
 ## 尚未完成与下一步
 
 1. 本机未找到原始 `gala_fetch_coke_starter.zip`，用户已授权自行生成；本次使用的冰箱资产在上文列出。若后续发现 ZIP，应逐项比较几何、质量、摩擦及关节，而非默默替换。
-2. 没有 `Gala-V2-Replay-5090.zip` / `frozen-model.json` / 原前进任务 `planner.pt`，无法复测主分支 3.7/5.7 cm 成绩，也无法在现有冻结 V2 控制器下执行 G1 开门。缺的是资产和权重；单独增加 GPU 不能解决。
+2. 没有 `Gala-V2-Replay-5090.zip` / `frozen-model.json` / 原前进任务 `planner.pt`，无法复测历史主分支 3.7/5.7 cm 成绩；这不再阻塞当前 HoloMotion-1.5 主线。V2 资产缺口只影响历史对照，单独增加 GPU 不能补回权重。
 3. 需先做碰撞约束的 Mink/FK 轨迹、门把手圆弧接触、手指闭合和可乐稳定持物，再接 V2 五点，逐帧报告门角、腕误差、机器人稳定性和罐位姿。任务状态机要求拇指与另一手指组接触、罐离架/离柜且持续持物 2 秒；不得用焊接或传送代替。
 4. LoFT 已在短序列上运行，仍需独立已知尺寸标定、语义检测和多场景评估才能用于在线定位。需 HoloBrain 官方支持的 G1 推理合同及权重，才能验证真实输出与 1.5 的兼容。4 GB P620 显存不适合并行加载约 6.5 GB 的 HoloBrain/Qwen 权重；是否需要 GPU 服务器取决于上述资产/接口确认。未租用服务器。
 

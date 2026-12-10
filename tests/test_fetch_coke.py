@@ -7,7 +7,7 @@ from pathlib import Path
 np = pytest.importorskip("numpy")
 
 from gala.task_manager.fetch_coke import FetchCokeMonitor, Stage, TaskObservation, parse_fetch_coke_instruction
-from gala.whole_body.v15_reference import QposTrajectory, future_qpos
+from gala.whole_body.v15_reference import QposTrajectory, future_qpos, pack_reference
 from gala.perception.loft_geometry import LoftGeometry
 
 
@@ -58,6 +58,11 @@ def test_v15_gate_rejects_node_pose_and_wrong_joint_order(tmp_path: Path):
     qpos[:, 3] = 1
     traj = QposTrajectory(np.arange(17) * 0.02, qpos, names, "world", "unit-test")
     assert future_qpos(traj, 0, manifest).shape == (4, 36)
+    packet = pack_reference(traj, 0, manifest)
+    assert packet.shape == (177,)
+    assert np.allclose(packet[:9], np.eye(3).ravel())
+    assert np.allclose(packet[9:12], 0)
+    assert np.allclose(packet[9 + 42 * 3 + 3:9 + 42 * 3 + 12], np.eye(3).ravel())
     with pytest.raises(ValueError, match="shape"):
         future_qpos(QposTrajectory(traj.times_s, np.zeros((17, 5, 7)), names,
                                    "world", "node-poses"), 0, manifest)

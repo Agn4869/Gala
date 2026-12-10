@@ -13,8 +13,8 @@ from gala.simulation.fetch_coke_observer import GroundTruthObserver
 from gala.task_manager.fetch_coke import FetchCokeMonitor
 
 
-def probe_xml(g1_xml: Path) -> str:
-    root = ET.fromstring(compose_xml(g1_xml))
+def probe_xml(g1_xml: Path, revo2_mjcf_dir: Path | None = None) -> str:
+    root = ET.fromstring(compose_xml(g1_xml, revo2_mjcf_dir=revo2_mjcf_dir))
     world = root.find("worldbody")
     ball = ET.SubElement(world, "body", name="diagnostic_pusher", pos="1.30 0.24 0.94")
     ET.SubElement(ball, "freejoint", name="diagnostic_pusher_freejoint")
@@ -25,8 +25,9 @@ def probe_xml(g1_xml: Path) -> str:
     return ET.tostring(root, encoding="unicode")
 
 
-def run(g1_xml: Path, duration_s: float = 1.0) -> dict:
-    model = mujoco.MjModel.from_xml_string(probe_xml(g1_xml))
+def run(g1_xml: Path, duration_s: float = 1.0,
+        revo2_mjcf_dir: Path | None = None) -> dict:
+    model = mujoco.MjModel.from_xml_string(probe_xml(g1_xml, revo2_mjcf_dir))
     data = mujoco.MjData(model)
     mujoco.mj_resetDataKeyframe(model, data, 0)
     door_joint = model.joint("fridge_door_hinge")
@@ -65,6 +66,7 @@ def run(g1_xml: Path, duration_s: float = 1.0) -> dict:
     return {
         "kind": "contact_diagnostic_only",
         "source_g1_xml": str(g1_xml.resolve()),
+        "revo2_mjcf_dir": str(revo2_mjcf_dir.resolve()) if revo2_mjcf_dir else None,
         "mujoco_version": mujoco.__version__,
         "duration_s": round(steps * model.opt.timestep, 6),
         "robot_actuators": model.nu,
@@ -86,9 +88,10 @@ def run(g1_xml: Path, duration_s: float = 1.0) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--g1-xml", type=Path, required=True)
+    parser.add_argument("--revo2-mjcf-dir", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = run(args.g1_xml)
+    report = run(args.g1_xml, revo2_mjcf_dir=args.revo2_mjcf_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

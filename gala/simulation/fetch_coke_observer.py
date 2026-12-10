@@ -18,11 +18,16 @@ class GroundTruthObserver:
         self.handle_body = model.body("fridge_door").id
         self.wrist_body = model.body("right_wrist_yaw_link").id
         self.pelvis_body = model.body("pelvis").id
-        self.hand_geoms = {
-            i for i in range(model.ngeom)
-            if model.geom_bodyid[i] == self.wrist_body
-            or model.body(model.geom_bodyid[i]).name.startswith("right_hand_")
-        }
+        def under_right_wrist(body_id: int) -> bool:
+            while body_id > 0:
+                if body_id == self.wrist_body:
+                    return True
+                body_id = int(model.body_parentid[body_id])
+            return False
+
+        self.hand_geoms = {i for i in range(model.ngeom)
+                           if under_right_wrist(int(model.geom_bodyid[i]))
+                           and model.geom_contype[i] != 0}
         self.hold_since = None
 
     def observe(self, data: mujoco.MjData) -> TaskObservation:
@@ -40,7 +45,7 @@ class GroundTruthObserver:
                 for geom in pair & self.hand_geoms:
                     body_name = self.model.body(self.model.geom_bodyid[geom]).name
                     for group in ("thumb", "index", "middle"):
-                        if f"right_hand_{group}" in body_name:
+                        if f"right_{group}_" in body_name or f"right_hand_{group}" in body_name:
                             can_grasp_groups.add(group)
         can_contact = "thumb" in can_grasp_groups and bool(can_grasp_groups & {"index", "middle"})
         off_shelf = float(can[2] - 0.061) > 0.90

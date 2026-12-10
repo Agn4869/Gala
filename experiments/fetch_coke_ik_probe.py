@@ -12,10 +12,11 @@ from gala.simulation.fetch_coke_scene import load_model
 from gala.whole_body.ik_fivepoint import encode_ik_preview
 
 
-def run(g1_xml: Path, base_x_m: float = 0.35, iterations: int = 150) -> dict:
+def run(g1_xml: Path, base_x_m: float = 0.35, iterations: int = 150,
+        revo2_mjcf_dir: Path | None = None) -> dict:
     # Solve on G1 alone: fridge hinge/can freejoint cannot be moved by the IK QP.
     robot_model = mujoco.MjModel.from_xml_path(str(g1_xml))
-    scene_model = load_model(g1_xml)
+    scene_model = load_model(g1_xml, revo2_mjcf_dir=revo2_mjcf_dir)
     scene_data = mujoco.MjData(scene_model)
     mujoco.mj_resetDataKeyframe(scene_model, scene_data, 0)
     mujoco.mj_forward(scene_model, scene_data)
@@ -90,9 +91,10 @@ def run(g1_xml: Path, base_x_m: float = 0.35, iterations: int = 150) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--g1-xml", type=Path, required=True)
+    parser.add_argument("--revo2-mjcf-dir", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = run(args.g1_xml)
+    report = run(args.g1_xml, revo2_mjcf_dir=args.revo2_mjcf_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

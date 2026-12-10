@@ -13,9 +13,10 @@ from gala.simulation.fetch_coke_scene import load_model
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--g1-xml", type=Path, required=True)
+    parser.add_argument("--revo2-mjcf-dir", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    model = load_model(args.g1_xml)
+    model = load_model(args.g1_xml, revo2_mjcf_dir=args.revo2_mjcf_dir)
     data = mujoco.MjData(model)
     mujoco.mj_resetDataKeyframe(model, data, 0)
     mujoco.mj_forward(model, data)
