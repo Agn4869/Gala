@@ -1,5 +1,7 @@
 # Gala
 
+Fetch a Coke 的本地仿真准备和实测见 [本机实验记录](docs/fetch_coke_local_2026-12-10.md)。
+
 **基于 HoloMotion 的人形机器人全身运动与灵巧操作开发框架**
 
 A HoloMotion-based framework for humanoid whole-body motion control and dexterous manipulation.

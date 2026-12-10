@@ -1,0 +1,8 @@
+# LoFT-only CPU environment; checkpoint stays outside Gala.
+loft @ git+https://github.com/HorizonRobotics/LoFT.git@013c9847a9fa8036666cdade8173344dc2a77fe6
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+numpy==1.26.4
+av==18.1.1
+omegaconf==2.4.0
+pillow==13.0.0

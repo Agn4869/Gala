@@ -1,0 +1,4 @@
+# CPU ONNX interface smoke only; model files stay outside this repository.
+numpy==2.3.5
+onnxruntime==1.31.1
+huggingface-hub==1.33.0

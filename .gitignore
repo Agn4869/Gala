@@ -153,6 +153,9 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-fetch-coke/
+.venv-v15/
+.venv-loft/
 env/
 venv/
 ENV/
@@ -229,3 +232,4 @@ __marimo__/
 *.ckpt
 runs/
 outputs/
+assets/fetch_coke/starter_extracted/

@@ -1,0 +1,6 @@
+# Separate CPU scene/IK probe environment; no LoFT or HoloBrain weights here.
+mujoco==4.0.1
+numpy==2.3.5
+pytest==9.0.2
+pillow==12.1.0
+mink @ git+https://github.com/kevinzakka/mink.git@185051823b456c483e76c5ab295ff9c45773a538
