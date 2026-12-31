@@ -4,6 +4,8 @@
 
 A HoloMotion-based framework for humanoid whole-body motion control and dexterous manipulation.
 
+[G1 Orin 部署包与现场手册](deploy/) · [RUA-G1 Agent 与工作台](https://github.com/Agn4869/RUA-G1)
+
 ## 下达第一个任务
 
 G1 已能从静止接收“前进指定距离”的指令，在 MuJoCo 仿真中自行生成五点参考并在终点附近停稳。主分支包括运动编码器、解码器和任务 Planner 的训练入口，以及接入相同 V2 底层的 mjlab 后端。原生 MuJoCo 已完成 CPU 实测，mjlab 的 GPU 数值与性能待服务器验证。[服务器准备、训练与任务命令](docs/forward_task.md)
@@ -59,7 +61,7 @@ uv sync --python 3.11 --extra dev
 uv run pytest
 ```
 
-已提交运动数据准备、运动先验/Planner 训练、单 G1 仿真执行、PPO + AMP 参考训练、ONNX 导出和评估入口，见 [部署流程](docs/deployment.md)。仍需提供实际 G1 场景、公开动作数据、官方底层资产，并在服务器完成训练及物理闭环验收。真机部署尚未实现；未通过独立安全验收不得直接发送真机指令。
+已提交运动数据准备、运动先验/Planner 训练、单 G1 仿真执行、PPO + AMP 参考训练、ONNX 导出和评估入口，见 [V2 部署流程](docs/deployment.md)。V2 Planner 的真机部署待独立验收。现有 [Orin 部署包](deploy/) 面向 HoloMotion v1.4.0。
 
 ## 后续版本
 

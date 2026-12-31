@@ -1,0 +1,15 @@
+dist/
+results/
+__pycache__/
+*.csv
+*.jsonl
+*.tar
+*.onnx
+*.pt
+*.pkl
+*.log
+*.zip
+.env*
+*.npz
+!orin/taichi.npz
+!orin/shanshenbu.npz
